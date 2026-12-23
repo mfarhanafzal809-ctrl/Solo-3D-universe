@@ -85,11 +85,11 @@ export function UniverseTopBar({
         data-testid="universe-topbar"
       >
         {/* Left: Brand Wordmark */}
-        <div className="flex shrink-0 items-baseline gap-1.5">
-          <span className="font-[family-name:var(--font-display)] text-[14px] font-semibold tracking-[0.04em] text-[#38bdf8]">
-            3D
+        <div className="flex shrink-0 items-baseline gap-1">
+          <span className="font-[family-name:var(--font-display)] text-[13px] sm:text-[14px] font-semibold tracking-[0.04em] text-[#38bdf8]">
+            SOLO 3D
           </span>
-          <span className="font-[family-name:var(--font-display)] text-[14px] font-semibold tracking-[0.04em] text-[#f5f8fc]">
+          <span className="font-[family-name:var(--font-display)] text-[13px] sm:text-[14px] font-semibold tracking-[0.04em] text-[#f5f8fc]">
             UNIVERSE
           </span>
         </div>

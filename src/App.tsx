@@ -98,11 +98,17 @@ function isSharedScenePair(a: CosmicScaleRegime, b: CosmicScaleRegime): boolean 
 
 export default function App() {
   useEffect(() => {
+    (window as unknown as { __SOLO_APP_MOUNTED__?: boolean }).__SOLO_APP_MOUNTED__ = true;
     const splash = document.getElementById('app-splash');
     if (splash) {
-      splash.style.opacity = '0';
-      setTimeout(() => splash.remove(), 120);
+      splash.style.pointerEvents = 'none';
+      const raf = window.requestAnimationFrame(() => {
+        splash.style.opacity = '0';
+        window.setTimeout(() => splash.remove(), 190);
+      });
+      return () => window.cancelAnimationFrame(raf);
     }
+    return undefined;
   }, []);
 
   // Core 3D navigation & simulation state
@@ -223,9 +229,17 @@ export default function App() {
 
   // Defer heavy background catalog fetches on initial mount so the 3D scene paints unobstructed
   const satInitialMountRef = useRef(true);
+  const canQueryLiveApi =
+    typeof window !== 'undefined' &&
+    navigator.onLine !== false &&
+    !window.location.hostname.endsWith('.github.io');
 
   // Fetch live satellites from proxy whenever constellation shell changes (up to 420 for swarm groups)
   useEffect(() => {
+    if (!canQueryLiveApi) {
+      setLiveFeedStatus('fallback');
+      return;
+    }
     const ctrl = new AbortController();
     const limit = satGroup === 'stations' ? 80 : satGroup === 'starlink' ? 600 : satGroup === 'active' ? 1200 : 320;
     const runFetch = () => {
@@ -277,10 +291,11 @@ export default function App() {
       if (timer !== undefined) window.clearTimeout(timer);
       ctrl.abort();
     };
-  }, [satGroup]);
+  }, [satGroup, canQueryLiveApi]);
 
   // Hydrate JPL Horizons batch vectors, NOAA live Space Weather, ESA Gaia DR3, and ~6,000+ NASA Exoplanets
   useEffect(() => {
+    if (!canQueryLiveApi) return;
     const ctrl = new AbortController();
 
     fetch('/api/astro/horizons-batch', { signal: ctrl.signal })

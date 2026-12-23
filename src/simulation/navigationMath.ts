@@ -479,7 +479,7 @@ export function resolveInnerSolWheelAction(input: InnerSolWheelRoutingInput): In
       return 'free-orbit-zoom';
     }
     // Camera is aiming/looking toward Earth, or target/camera is already in Earth's orbital neighborhood
-    const nearEarth = Boolean(aimedAtEarth) || camToEarthDist <= 48 || targetToEarthDist <= 38;
+    const nearEarth = Boolean(aimedAtEarth) || camToEarthDist <= 22 || targetToEarthDist <= 16;
     return nearEarth ? 'enter-earth-layers' : 'free-orbit-zoom';
   }
 

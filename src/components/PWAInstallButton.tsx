@@ -60,7 +60,7 @@ export const PWAInstallButton: React.FC = () => {
         onClick={install}
         data-testid="btn-pwa-install"
         className="flex h-8 sm:h-auto items-center justify-center gap-1 rounded border border-sky-400/50 bg-sky-500/20 px-2 py-1 text-[10.5px] font-medium text-sky-200 transition-colors hover:bg-sky-500/30 hover:text-white cursor-pointer"
-        title="Install 3D Universe App"
+        title="Install Solo 3D Universe"
       >
         <Download className="h-3.5 w-3.5" />
         <span className="hidden xl:inline">Install App</span>

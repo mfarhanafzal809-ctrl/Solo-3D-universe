@@ -209,7 +209,7 @@ export function InventoryDrawer({
 
   const handleDownloadSourcesCredits = () => {
     const payload = {
-      application: '3D Universe',
+      application: 'Solo 3D Universe',
       schema_version: '2.0.0',
       reference_snapshot: '2026-12-21T00:00:00Z',
       sources: SOURCE_REGISTRY_V2,

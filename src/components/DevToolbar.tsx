@@ -85,7 +85,7 @@ export function DevToolbar({
   };
 
   const handleCopyView = async () => {
-    const summary = `3D Universe · Scale 10^${scaleExponent.toFixed(2)} m · Regime ${stats?.regime ?? 'solar-system'} · CamDist ${stats?.cameraDistance ?? 0} · Tier ${stats?.activeTextureTier ?? textureQuality}`;
+    const summary = `Solo 3D Universe · Scale 10^${scaleExponent.toFixed(2)} m · Regime ${stats?.regime ?? 'solar-system'} · CamDist ${stats?.cameraDistance ?? 0} · Tier ${stats?.activeTextureTier ?? textureQuality}`;
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);

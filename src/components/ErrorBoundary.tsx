@@ -24,7 +24,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('3D Universe ErrorBoundary caught:', error, info.componentStack);
+    console.error('Solo 3D Universe ErrorBoundary caught:', error, info.componentStack);
   }
 
   handleReload = (): void => {
@@ -38,7 +38,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       <div className="flex h-dvh w-screen items-center justify-center bg-[#05070e] p-6 text-slate-100">
         <div className="w-full max-w-md rounded-xl border border-slate-700/60 bg-[rgba(10,14,24,0.96)] p-6 text-center shadow-2xl">
           <div className="mx-auto mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-amber-300">
-            3D Universe Observatory Recovery
+            Solo 3D Universe Recovery
           </div>
           <h1 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">
             The 3D view hit an unexpected error

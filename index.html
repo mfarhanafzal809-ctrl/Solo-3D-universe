@@ -8,8 +8,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Solo 3D Universe" />
-    <link rel="apple-touch-icon" href="/icon.svg" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <title>Solo 3D Universe — Interactive 3D Cosmic Observatory</title>
     <meta name="description" content="Explore live satellites, planets, deep-space probes, stars, galaxies, and the Cosmic Microwave Background in 3D." />
     <meta property="og:title" content="Solo 3D Universe" />
@@ -20,15 +22,51 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body>
-    <div id="root">
-      <div id="app-splash" style="position:fixed;inset:0;background:#05070e;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;font-family:'Outfit',sans-serif;color:#f1f5f9;transition:opacity 0.2s ease;">
-        <div style="width:60px;height:60px;border-radius:50%;border:3px solid rgba(56,189,248,0.2);border-top-color:#38bdf8;animation:spin 0.7s linear infinite;margin-bottom:18px;"></div>
-        <div style="font-weight:600;font-size:18px;letter-spacing:0.08em;color:#f5f8fc;">SOLO 3D UNIVERSE</div>
-        <div style="font-size:11.5px;color:#78849a;margin-top:6px;font-family:'IBM Plex Mono',monospace;">Loading Cosmic Observatory...</div>
-        <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  <body style="background:#05070e;margin:0;overflow:hidden;">
+    <div id="root"></div>
+
+    <!-- Native-style launch overlay dismissed on first React paint -->
+    <div id="app-splash" aria-label="Loading Solo 3D Universe" style="position:fixed;inset:0;background:#05070e;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;font-family:'Outfit',system-ui,sans-serif;color:#f1f5f9;transition:opacity 180ms ease-out;padding:24px;text-align:center;">
+      <div style="position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+        <div style="position:absolute;inset:0;border-radius:50%;border:2.5px solid rgba(56,189,248,0.16);border-top-color:#38bdf8;animation:solo-spin 0.85s linear infinite;"></div>
+        <img src="./pwa-192x192.png" alt="Solo 3D Universe" width="70" height="70" style="width:70px;height:70px;border-radius:18px;object-fit:cover;" />
       </div>
+      <div style="font-weight:600;font-size:18px;letter-spacing:0.10em;color:#f5f8fc;">SOLO 3D UNIVERSE</div>
+      <div id="app-splash-status" style="font-size:11.5px;color:#78849a;margin-top:8px;font-family:'IBM Plex Mono',ui-monospace,monospace;">Initializing Cosmic Observatory...</div>
+      <button id="app-splash-retry" type="button" onclick="window.location.reload()" style="display:none;margin-top:18px;padding:9px 18px;border-radius:8px;border:1px solid rgba(56,189,248,0.5);background:rgba(56,189,248,0.16);color:#e0f2fe;font-size:12.5px;font-weight:500;cursor:pointer;">Reload App</button>
+      <style>@keyframes solo-spin{to{transform:rotate(360deg)}}</style>
     </div>
+
+    <script>
+      (function () {
+        var failed = false;
+        function showSplashFailure(msg) {
+          if (window.__SOLO_APP_MOUNTED__ || failed) return;
+          failed = true;
+          var st = document.getElementById('app-splash-status');
+          var btn = document.getElementById('app-splash-retry');
+          if (st) {
+            st.textContent = msg;
+            st.style.color = '#fbbf24';
+            st.style.maxWidth = '320px';
+            st.style.lineHeight = '1.5';
+          }
+          if (btn) btn.style.display = 'inline-flex';
+        }
+        window.addEventListener('error', function (ev) {
+          if (window.__SOLO_APP_MOUNTED__) return;
+          var target = ev && ev.target;
+          if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
+            showSplashFailure('Failed to load app bundle. If hosting on GitHub Pages, deploy the built dist/ folder via GitHub Actions.');
+          }
+        }, true);
+        window.setTimeout(function () {
+          if (!window.__SOLO_APP_MOUNTED__) {
+            showSplashFailure('Taking longer than expected. Tap Reload or verify your build deployment.');
+          }
+        }, 12000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -38,9 +38,19 @@ body,
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
-  touch-action: none;
   position: fixed;
   inset: 0;
+}
+
+canvas,
+[data-testid="universe-viewport"] {
+  touch-action: none;
+}
+
+.orrery-scroll,
+nav[aria-label] {
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
 input, textarea, select {
