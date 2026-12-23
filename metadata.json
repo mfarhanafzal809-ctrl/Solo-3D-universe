@@ -1,5 +1,5 @@
 {
-  "name": "Solo 3D Universe.off",
+  "name": "Solo 3D Universe",
   "description": "An interactive 3D solar system and exoplanet orbital orrery with Keplerian playback, damped planet-focus camera transitions, and live orbital telemetry cards.",
   "requestFramePermissions": [],
   "majorCapabilities": [

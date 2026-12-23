@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg'],
         manifest: {
           id: '/',
-          name: '3D Universe — Cosmic Observatory',
-          short_name: '3D Universe',
+          name: 'Solo 3D Universe — Cosmic Observatory',
+          short_name: 'Solo 3D Universe',
           description: 'Explore live satellites, planets, deep-space probes, stars, galaxies, and the Cosmic Microwave Background in 3D.',
           theme_color: '#05070e',
           background_color: '#05070e',
@@ -25,16 +25,10 @@ export default defineConfig(() => {
           scope: '/',
           icons: [
             {
-              src: '/pwa-192x192.png',
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/pwa-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any',
+              src: '/icon.svg',
+              sizes: 'any',
+              type: 'image/svg+xml',
+              purpose: 'any maskable',
             },
           ],
         },

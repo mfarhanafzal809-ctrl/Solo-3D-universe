@@ -101,7 +101,7 @@ export default function App() {
     const splash = document.getElementById('app-splash');
     if (splash) {
       splash.style.opacity = '0';
-      setTimeout(() => splash.remove(), 300);
+      setTimeout(() => splash.remove(), 120);
     }
   }, []);
 
