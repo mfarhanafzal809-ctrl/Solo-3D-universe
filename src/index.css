@@ -35,6 +35,18 @@ body,
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  position: fixed;
+  inset: 0;
+}
+
+input, textarea, select {
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: auto;
 }
 
 /* Precision Observatory Range Slider */
