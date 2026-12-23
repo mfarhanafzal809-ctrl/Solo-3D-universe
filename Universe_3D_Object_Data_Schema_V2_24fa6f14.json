@@ -1,0 +1,431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:universe-3d:schemas:object-record:2.0.0",
+  "title": "Universe 3D Canonical Object Record",
+  "description": "Canonical astronomical entity record. Keep raw catalogue rows, measurements and state vectors in separate linked records for production scale.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "entity_id",
+    "canonical_name",
+    "object_type",
+    "taxonomy_path",
+    "discovery_status",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "canonical_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object_type": {
+      "type": "string"
+    },
+    "taxonomy_path": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "discovery_status": {
+      "enum": [
+        "confirmed",
+        "observed",
+        "candidate",
+        "inferred",
+        "hypothetical",
+        "synthetic",
+        "unknown"
+      ]
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "external_ids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "catalogue",
+          "id"
+        ],
+        "properties": {
+          "catalogue": {
+            "type": "string"
+          },
+          "release": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "target_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "valid_from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "valid_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "physical_parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/measurement"
+      }
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "representation": {
+          "type": "string"
+        },
+        "frame": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "epoch": {
+          "type": "string"
+        },
+        "time_scale": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/vector3"
+        },
+        "velocity": {
+          "$ref": "#/$defs/vector3"
+        },
+        "orbital_elements": {
+          "type": "object"
+        },
+        "covariance_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "properties": {
+        "geometry_type": {
+          "type": "string"
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "orientation": {
+          "type": "object"
+        },
+        "shape_model_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "is_render_approximation": {
+          "type": "boolean"
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "catalogue",
+        "retrieved_at"
+      ],
+      "properties": {
+        "catalogue": {
+          "type": "string"
+        },
+        "release": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_record_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pipeline_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "properties": {
+        "quality_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "covariance_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence_level": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "selection_function_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "quality": {
+      "type": "object"
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "render_class": {
+          "type": "string"
+        },
+        "lod_profile": {
+          "type": "string"
+        },
+        "texture_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stylized": {
+          "type": "boolean"
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "measurement": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "status"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "derived",
+            "modelled",
+            "inferred",
+            "candidate",
+            "hypothetical",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "uncertainty": {
+          "type": [
+            "number",
+            "object",
+            "null"
+          ]
+        },
+        "lower_error": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper_error": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "epoch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "vector3": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "status"
+      ],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "unit": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "covariance_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
