@@ -97,6 +97,14 @@ function isSharedScenePair(a: CosmicScaleRegime, b: CosmicScaleRegime): boolean 
 }
 
 export default function App() {
+  useEffect(() => {
+    const splash = document.getElementById('app-splash');
+    if (splash) {
+      splash.style.opacity = '0';
+      setTimeout(() => splash.remove(), 300);
+    }
+  }, []);
+
   // Core 3D navigation & simulation state
   const [scaleExponent, setScaleExponent] = useState<number>(11.9);
   const [flightMode, setFlightMode] = useState<FlightMode>('orbit');
