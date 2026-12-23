@@ -18,19 +18,35 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: npm ci || npm install
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
-      - name: Build production bundle
-        run: npm run build
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build static client bundle
+        run: npx vite build
+
+      - name: Verify required PWA & GitHub Pages files
+        run: |
+          test -f dist/index.html
+          test -f dist/manifest.webmanifest
+          test -f dist/sw.js
+          test -f dist/registerSW.js
+          test -f dist/.nojekyll
+          test -f dist/pwa-192x192.png
+          test -f dist/pwa-512x512.png
+          test -f dist/pwa-maskable-512x512.png
+          test -f dist/apple-touch-icon.png
+          echo "All required GitHub Pages & PWA build outputs verified."
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
