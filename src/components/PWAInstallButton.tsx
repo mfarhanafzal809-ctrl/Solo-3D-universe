@@ -6,6 +6,12 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
+declare global {
+  interface Window {
+    __SOLO_DEFERRED_INSTALL__?: BeforeInstallPromptEvent | null;
+  }
+}
+
 export const PWAInstallButton: React.FC = () => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
@@ -22,13 +28,20 @@ export const PWAInstallButton: React.FC = () => {
     const isIOSDevice = /iphone|ipad|ipod/.test(userAgent);
     setIsIOS(isIOSDevice);
 
+    if (window.__SOLO_DEFERRED_INSTALL__) {
+      setDeferredPrompt(window.__SOLO_DEFERRED_INSTALL__);
+    }
+
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
+      const promptEvent = e as BeforeInstallPromptEvent;
+      window.__SOLO_DEFERRED_INSTALL__ = promptEvent;
+      setDeferredPrompt(promptEvent);
     };
 
     const handleAppInstalled = () => {
       setIsInstalled(true);
+      window.__SOLO_DEFERRED_INSTALL__ = null;
       setDeferredPrompt(null);
     };
 
@@ -42,18 +55,26 @@ export const PWAInstallButton: React.FC = () => {
   }, []);
 
   const install = async () => {
-    if (!deferredPrompt) return;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setIsInstalled(true);
-      setDeferredPrompt(null);
+    const promptEvent = deferredPrompt ?? window.__SOLO_DEFERRED_INSTALL__;
+    if (!promptEvent) return;
+    // BeforeInstallPromptEvent is single-use; clear it before awaiting so a second click
+    // cannot throw InvalidStateError if the user dismisses or Chrome rejects the prompt.
+    window.__SOLO_DEFERRED_INSTALL__ = null;
+    setDeferredPrompt(null);
+    try {
+      await promptEvent.prompt();
+      const { outcome } = await promptEvent.userChoice;
+      if (outcome === 'accepted') {
+        setIsInstalled(true);
+      }
+    } catch {
+      // Browser declined or aborted the install dialog.
     }
   };
 
   if (isInstalled) return null;
 
-  if (isInstallable(deferredPrompt) || deferredPrompt) {
+  if (deferredPrompt) {
     return (
       <button
         type="button"
@@ -106,7 +127,3 @@ export const PWAInstallButton: React.FC = () => {
 
   return null;
 };
-
-function isInstallable(prompt: BeforeInstallPromptEvent | null): boolean {
-  return prompt !== null;
-}

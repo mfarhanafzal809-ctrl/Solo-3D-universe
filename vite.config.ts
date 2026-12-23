@@ -20,7 +20,6 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         injectRegister: 'auto',
         manifest: {
-          id: './',
           name: 'Solo 3D Universe',
           short_name: 'Solo 3D Universe',
           description:
@@ -32,6 +31,7 @@ export default defineConfig(() => {
           orientation: 'any',
           start_url: './',
           scope: './',
+          prefer_related_applications: false,
           lang: 'en',
           categories: ['education', 'science'],
           icons: [
@@ -57,7 +57,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,webmanifest}'],
-          globIgnores: ['assets/aistudio/**', '**/assets/aistudio/**'],
+          globIgnores: ['assets/aistudio/**', '**/assets/aistudio/**', 'pwa-*.png', 'manifest.webmanifest'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallback: 'index.html',
           navigateFallbackDenylist: [/^\/api\//],

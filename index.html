@@ -8,8 +8,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Solo 3D Universe" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./pwa-512x512.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
-    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="shortcut icon" href="./favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <title>Solo 3D Universe — Interactive 3D Cosmic Observatory</title>
@@ -39,6 +40,10 @@
 
     <script>
       (function () {
+        window.addEventListener('beforeinstallprompt', function (ev) {
+          ev.preventDefault();
+          window.__SOLO_DEFERRED_INSTALL__ = ev;
+        });
         var failed = false;
         function showSplashFailure(msg) {
           if (window.__SOLO_APP_MOUNTED__ || failed) return;
